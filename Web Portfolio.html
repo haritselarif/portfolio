@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harits Elarif | Mobile App Developer - Vibe Rakit Studio</title>
+    <meta name="description" content="Portfolio Harits Elarif, Mobile App Developer di Vibe Rakit Studio. Pembuat aplikasi InFolio: Pencatatan Keuangan.">
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --text-muted: #64748b;
+            --primary-color: #0f172a;     /* Biru Navy gelap */
+            --primary-light: #1e293b;
+            --accent-color: #10b981;      /* Hijau Emerald */
+            --accent-hover: #059669;
+            --accent-soft: #d1fae5;
+            --border-color: #e2e8f0;
+            --nav-height: 68px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.65;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            height: var(--nav-height);
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            height: 100%;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .brand span {
+            color: var(--accent-color);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 22px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Pilihan Bahasa */
+        .lang-switch {
+            display: flex;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            padding: 3px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: #cbd5e1;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .lang-btn.active {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        /* ========== CONTAINER & SECTION ========== */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 64px 0;
+            scroll-margin-top: var(--nav-height);
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-heading h2 {
+            font-size: 1.9rem;
+            color: var(--primary-color);
+            margin: 0 0 10px 0;
+            display: inline-block;
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 6px;
+        }
+
+        .section-heading p {
+            color: var(--text-muted);
+            max-width: 560px;
+            margin: 8px auto 0;
+        }
+
+        /* ========== HALAMAN UTAMA (HERO) ========== */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 70px 20px 85px;
+            text-align: center;
+        }
+
+        /* Foto Profil */
+        .profile-photo-container {
+            margin-bottom: 20px;
+        }
+
+        .profile-photo {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent-color);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.25);
+            background-color: #1e293b;
+        }
+
+        .studio-badge {
+            display: inline-block;
+            background-color: rgba(16, 185, 129, 0.16);
+            color: #34d399;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(52, 211, 153, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin: 0 0 14px 0;
+            line-height: 1.2;
+            color: white; /* Default putih */
+        }
+
+        .hero h1 span.highlight {
+            color: var(--accent-color); /* Hanya nama yang hijau */
+        }
+
+        .hero p.subtitle {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            margin: 0 0 16px 0;
+        }
+
+        .hero p.intro {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            color: #94a3b8;
+            font-size: 1rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        /* ========== BUTTONS ========== */
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        /* ========== TENTANG SAYA ========== */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 28px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .stat-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .stat-item {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            padding: 14px 16px;
+            border-radius: 10px;
+        }
+
+        .stat-item strong {
+            display: block;
+            color: var(--primary-color);
+            font-size: 1rem;
+        }
+
+        .stat-item span {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        /* ========== KEAHLIAN ========== */
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 22px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-color);
+        }
+
+        .skill-icon {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        .skill-card h3 {
+            margin: 0 0 8px 0;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        .skill-card p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        /* ========== PROYEK ========== */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 22px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.04);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+        }
+
+        .project-card.featured {
+            border: 2px solid var(--accent-color);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .project-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        .badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .badge-live {
+            background-color: var(--accent-soft);
+            color: #065f46;
+        }
+
+        .badge-soon {
+            background-color: #e2e8f0;
+            color: #475569;
+        }
+
+        .project-desc {
+            color: var(--text-muted);
+            font-size: 0.94rem;
+            margin: 0 0 16px 0;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tech-tags span {
+            font-size: 0.78rem;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 3px 10px;
+            border-radius: 6px;
+        }
+
+        /* ========== KONTAK ========== */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 24px;
+        }
+
+        .contact-info-list {
+            display: grid;
+            gap: 16px;
+        }
+
+        .contact-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .contact-box h3 {
+            margin: 0 0 6px 0;
+            font-size: 1.05rem;
+            color: var(--primary-color);
+        }
+
+        .contact-box p {
+            margin: 0 0 10px 0;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .contact-link {
+            color: var(--accent-hover);
+            font-weight: 600;
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .contact-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Form */
+        .contact-form .form-group {
+            margin-bottom: 16px;
+        }
+
+        .contact-form label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 6px;
+        }
+
+        .contact-form input,
+        .contact-form select,
+        .contact-form textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            background: var(--bg-color);
+            color: var(--text-color);
+            transition: border-color 0.2s;
+        }
+
+        .contact-form input:focus,
+        .contact-form select:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            background: white;
+        }
+
+        .contact-form textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background-color: var(--primary-color);
+            color: #94a3b8;
+            text-align: center;
+            padding: 36px 20px;
+            margin-top: 40px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+
+        footer small {
+            font-size: 0.85rem;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.1rem; }
+            .about-grid, .contact-layout { grid-template-columns: 1fr; }
+
+            .menu-toggle { display: block; }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: var(--nav-height);
+                left: 0;
+                right: 0;
+                background: var(--primary-color);
+                flex-direction: column;
+                padding: 16px 20px;
+                gap: 14px;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+            .nav-links.active { display: flex; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGASI -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#beranda" class="brand">Harits<span>Elarif</span></a>
+
+            <div class="nav-right">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#beranda" onclick="closeMenu()" data-i18n="nav_home">Beranda</a></li>
+                    <li><a href="#tentang" onclick="closeMenu()" data-i18n="nav_about">Tentang</a></li>
+                    <li><a href="#keahlian" onclick="closeMenu()" data-i18n="nav_skills">Keahlian</a></li>
+                    <li><a href="#proyek" onclick="closeMenu()" data-i18n="nav_projects">Proyek</a></li>
+                    <li><a href="#kontak" onclick="closeMenu()" data-i18n="nav_contact">Kontak</a></li>
+                </ul>
+
+                <!-- Pilihan Bahasa -->
+                <div class="lang-switch" role="group" aria-label="Language switch">
+                    <button type="button" class="lang-btn active" id="btn-id" onclick="setLanguage('id')">ID</button>
+                    <button type="button" class="lang-btn" id="btn-en" onclick="setLanguage('en')">EN</button>
+                </div>
+
+                <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HALAMAN UTAMA (HERO) -->
+    <header class="hero" id="beranda">
+        <div class="container">
+            <!-- Foto Profil -->
+            <div class="profile-photo-container">
+                <img src="foto-harits.jpg" alt="Harits Elarif" class="profile-photo" onerror="this.src='https://placehold.co/200x200/1e293b/ffffff?text=HE';">
+            </div>
+            <div class="studio-badge">Vibe Rakit Studio</div>
+            <h1><span data-i18n="hero_hi">Halo, Saya</span> <span class="highlight">Harits Elarif</span></h1>
+            <p class="subtitle">Mobile App Developer &bull; UI/UX Enthusiast &bull; Graphic Designer</p>
+            <p class="intro" data-i18n="hero_intro">
+                Merancang dan membangun aplikasi mobile yang cepat, rapi, dan bermanfaat untuk kebutuhan sehari-hari bersama Vibe Rakit Studio.
+            </p>
+            <div class="hero-actions">
+                <a href="#proyek" class="btn btn-primary" data-i18n="hero_btn_projects">Lihat Proyek Saya</a>
+                <a href="#kontak" class="btn btn-outline" data-i18n="hero_btn_contact">Hubungi Saya</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- TENTANG SAYA -->
+        <section id="tentang">
+            <div class="section-heading">
+                <h2 data-i18n="about_title">Tentang Saya</h2>
+                <p data-i18n="about_sub">Menggabungkan logika pemrograman mobile dengan kepekaan desain visual.</p>
+            </div>
+            <div class="card about-grid">
+                <div>
+                    <p data-i18n="about_p1">
+                        Saya adalah seorang <strong>Mobile App Developer</strong> di <strong>Vibe Rakit Studio</strong> yang berfokus pada pengembangan aplikasi Android yang fungsional, ringan, dan mudah digunakan oleh siapa saja.
+                    </p>
+                    <p style="margin-bottom: 0;" data-i18n="about_p2">
+                        Berawal dari ketertarikan di bidang desain grafis dan vektor, saya selalu berusaha memastikan setiap aplikasi yang saya buat tidak hanya bekerja dengan baik secara teknis, tetapi juga memiliki tampilan yang bersih dan nyaman dipandang.
+                    </p>
+                </div>
+                <div class="stat-list">
+                    <div class="stat-item">
+                        <strong data-i18n="stat_studio">Studio</strong>
+                        <span>Vibe Rakit Studio</span>
+                    </div>
+                    <div class="stat-item">
+                        <strong data-i18n="stat_focus">Fokus Utama</strong>
+                        <span data-i18n="stat_focus_val">Aplikasi Android (Flutter &amp; Dart)</span>
+                    </div>
+                    <div class="stat-item">
+                        <strong data-i18n="stat_first">Karya Pertama</strong>
+                        <span data-i18n="stat_first_val">InFolio: Pencatatan Keuangan</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KEAHLIAN -->
+        <section id="keahlian">
+            <div class="section-heading">
+                <h2 data-i18n="skills_title">Keahlian</h2>
+                <p data-i18n="skills_sub">Teknologi dan perangkat yang saya gunakan dalam merakit produk digital.</p>
+            </div>
+            <div class="skill-grid">
+                <div class="skill-card">
+                    <span class="skill-icon">📱</span>
+                    <h3>Mobile Development</h3>
+                    <p data-i18n="skill_1">Membangun aplikasi Android modern, responsif, dan terstruktur dengan Flutter &amp; Dart.</p>
+                </div>
+                <div class="skill-card">
+                    <span class="skill-icon">🎨</span>
+                    <h3>UI &amp; Vector Design</h3>
+                    <p data-i18n="skill_2">Perancangan antarmuka minimalis, ikon aplikasi, dan aset ilustrasi vektor yang rapi.</p>
+                </div>
+                <div class="skill-card">
+                    <span class="skill-icon">⚙️</span>
+                    <h3>Git &amp; Deployment</h3>
+                    <p data-i18n="skill_3">Manajemen kode sumber dengan Git/GitHub serta publikasi halaman web via GitHub Pages.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROYEK -->
+        <section id="proyek">
+            <div class="section-heading">
+                <h2 data-i18n="proj_title">Proyek &amp; Aplikasi</h2>
+                <p data-i18n="proj_sub">Karya aplikasi yang telah dirilis maupun sedang dalam tahap pengembangan.</p>
+            </div>
+            <div class="project-grid">
+                <!-- Proyek Utama: InFolio -->
+                <article class="project-card featured">
+                    <div>
+                        <div class="project-header">
+                            <h3 class="project-title" data-i18n="proj1_title">InFolio: Pencatatan Keuangan</h3>
+                            <span class="badge badge-live" data-i18n="proj1_badge">Rilis Pertama</span>
+                        </div>
+                        <p class="project-desc" data-i18n="proj1_desc">
+                            Aplikasi mobile pencatatan keuangan pribadi yang membantu Anda memantau pemasukan, pengeluaran, dan arus kas harian secara cepat dan rapi.
+                        </p>
+                        <div class="tech-tags">
+                            <span>Flutter</span>
+                            <span>Dart</span>
+                            <span>Android</span>
+                            <span data-i18n="tag_finance">Keuangan</span>
+                        </div>
+                    </div>
+                    <div>
+                        <a href="https://vibe-rakit-studio.github.io/infolio/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; text-align: center;" data-i18n="proj1_btn">
+                            Kunjungi Halaman InFolio &rarr;
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Slot Proyek Berikutnya -->
+                <article class="project-card">
+                    <div>
+                        <div class="project-header">
+                            <h3 class="project-title" data-i18n="proj2_title">Proyek Berikutnya</h3>
+                            <span class="badge badge-soon" data-i18n="proj2_badge">Segera Hadir</span>
+                        </div>
+                        <p class="project-desc" data-i18n="proj2_desc">
+                            Aplikasi utilitas dan produktivitas baru dari Vibe Rakit Studio yang sedang dirancang dan dikembangkan. Nantikan pembaruan selanjutnya!
+                        </p>
+                        <div class="tech-tags">
+                            <span>Mobile App</span>
+                            <span>Vibe Rakit Studio</span>
+                        </div>
+                    </div>
+                    <div>
+                        <a href="#kontak" class="btn btn-outline" style="width: 100%; text-align: center; color: var(--primary-color); border-color: var(--border-color);" data-i18n="proj2_btn">
+                            Punya Ide Kolaborasi?
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- KONTAK -->
+        <section id="kontak">
+            <div class="section-heading">
+                <h2 data-i18n="contact_title">Hubungi Saya</h2>
+                <p data-i18n="contact_sub">Terbuka untuk diskusi proyek, kolaborasi, maupun dukungan pengguna aplikasi.</p>
+            </div>
+
+            <div class="contact-layout">
+                <!-- Info Email -->
+                <div class="contact-info-list">
+                    <div class="contact-box">
+                        <h3 data-i18n="c1_title">📩 Email Pribadi &amp; Kolaborasi</h3>
+                        <p data-i18n="c1_desc">Untuk keperluan kerja sama, proyek freelance, atau sapaan langsung kepada saya.</p>
+                        <a href="mailto:haritselarif@gmail.com" class="contact-link">haritselarif@gmail.com</a>
+                    </div>
+
+                    <div class="contact-box">
+                        <h3 data-i18n="c2_title">🛠️ Support Aplikasi (Vibe Rakit Studio)</h3>
+                        <p data-i18n="c2_desc">Untuk laporan kendala, saran fitur, pertanyaan privasi, atau bantuan terkait InFolio.</p>
+                        <a href="mailto:viberakit@gmail.com" class="contact-link">viberakit@gmail.com</a>
+                    </div>
+
+                    <div class="contact-box">
+                        <h3 data-i18n="c3_title">🌐 Halaman Resmi InFolio</h3>
+                        <p data-i18n="c3_desc">Lihat informasi lengkap, dokumentasi, dan kebijakan privasi aplikasi.</p>
+                        <a href="https://vibe-rakit-studio.github.io/infolio/" target="_blank" rel="noopener noreferrer" class="contact-link">vibe-rakit-studio.github.io/infolio/</a>
+                    </div>
+                </div>
+
+                <!-- Form Pesan -->
+                <div class="card">
+                    <form class="contact-form" onsubmit="kirimEmail(event)">
+                        <div class="form-group">
+                            <label for="tujuan" data-i18n="form_to">Tujuan Pesan</label>
+                            <select id="tujuan">
+                                <option value="haritselarif@gmail.com" data-i18n="form_opt_personal">Pribadi / Kolaborasi (haritselarif@gmail.com)</option>
+                                <option value="viberakit@gmail.com" data-i18n="form_opt_support">Support Aplikasi (viberakit@gmail.com)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="nama" data-i18n="form_name">Nama Anda</label>
+                            <input type="text" id="nama" data-i18n-placeholder="form_name_ph" placeholder="Masukkan nama Anda" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="pesan" data-i18n="form_msg">Pesan</label>
+                            <textarea id="pesan" data-i18n-placeholder="form_msg_ph" placeholder="Tulis pesan, masukan, atau detail kolaborasi..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="form_btn">Kirim via Email</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#beranda" data-i18n="nav_home">Beranda</a>
+                <a href="#tentang" data-i18n="nav_about">Tentang</a>
+                <a href="#keahlian" data-i18n="nav_skills">Keahlian</a>
+                <a href="#proyek" data-i18n="nav_projects">Proyek</a>
+                <a href="#kontak" data-i18n="nav_contact">Kontak</a>
+                <a href="https://vibe-rakit-studio.github.io/infolio/" target="_blank" rel="noopener noreferrer">InFolio</a>
+            </div>
+            <small data-i18n="footer_copy">&copy; 2027 Harits Elarif &bull; Vibe Rakit Studio. Dibuat dengan GitHub Pages.</small>
+        </div>
+    </footer>
+
+    <script>
+        const translations = {
+            id: {
+                nav_home: "Beranda",
+                nav_about: "Tentang",
+                nav_skills: "Keahlian",
+                nav_projects: "Proyek",
+                nav_contact: "Kontak",
+                hero_hi: "Halo, Saya",
+                hero_intro: "Merancang dan membangun aplikasi mobile yang cepat, rapi, dan bermanfaat untuk kebutuhan sehari-hari bersama Vibe Rakit Studio.",
+                hero_btn_projects: "Lihat Proyek Saya",
+                hero_btn_contact: "Hubungi Saya",
+                about_title: "Tentang Saya",
+                about_sub: "Menggabungkan logika pemrograman mobile dengan kepekaan desain visual.",
+                about_p1: "Saya adalah seorang <strong>Mobile App Developer</strong> di <strong>Vibe Rakit Studio</strong> yang berfokus pada pengembangan aplikasi Android yang fungsional, ringan, dan mudah digunakan oleh siapa saja.",
+                about_p2: "Berawal dari ketertarikan di bidang desain grafis dan vektor, saya selalu berusaha memastikan setiap aplikasi yang saya buat tidak hanya bekerja dengan baik secara teknis, tetapi juga memiliki tampilan yang bersih dan nyaman dipandang.",
+                stat_studio: "Studio",
+                stat_focus: "Fokus Utama",
+                stat_focus_val: "Aplikasi Android (Flutter &amp; Dart)",
+                stat_first: "Karya Pertama",
+                stat_first_val: "InFolio: Pencatatan Keuangan",
+                skills_title: "Keahlian",
+                skills_sub: "Teknologi dan perangkat yang saya gunakan dalam merakit produk digital.",
+                skill_1: "Membangun aplikasi Android modern, responsif, dan terstruktur dengan Flutter &amp; Dart.",
+                skill_2: "Perancangan antarmuka minimalis, ikon aplikasi, dan aset ilustrasi vektor yang rapi.",
+                skill_3: "Manajemen kode sumber dengan Git/GitHub serta publikasi halaman web via GitHub Pages.",
+                proj_title: "Proyek &amp; Aplikasi",
+                proj_sub: "Karya aplikasi yang telah dirilis maupun sedang dalam tahap pengembangan.",
+                proj1_title: "InFolio: Pencatatan Keuangan",
+                proj1_badge: "Rilis Pertama",
+                proj1_desc: "Aplikasi mobile pencatatan keuangan pribadi yang membantu Anda memantau pemasukan, pengeluaran, dan arus kas harian secara cepat dan rapi.",
+                tag_finance: "Keuangan",
+                proj1_btn: "Kunjungi Halaman InFolio &rarr;",
+                proj2_title: "Proyek Berikutnya",
+                proj2_badge: "Segera Hadir",
+                proj2_desc: "Aplikasi utilitas dan produktivitas baru dari Vibe Rakit Studio yang sedang dirancang dan dikembangkan. Nantikan pembaruan selanjutnya!",
+                proj2_btn: "Punya Ide Kolaborasi?",
+                contact_title: "Hubungi Saya",
+                contact_sub: "Terbuka untuk diskusi proyek, kolaborasi, maupun dukungan pengguna aplikasi.",
+                c1_title: "📩 Email Pribadi &amp; Kolaborasi",
+                c1_desc: "Untuk keperluan kerja sama, proyek freelance, atau sapaan langsung kepada saya.",
+                c2_title: "🛠️ Support Aplikasi (Vibe Rakit Studio)",
+                c2_desc: "Untuk laporan kendala, saran fitur, pertanyaan privasi, atau bantuan terkait InFolio.",
+                c3_title: "🌐 Halaman Resmi InFolio",
+                c3_desc: "Lihat informasi lengkap, dokumentasi, dan kebijakan privasi aplikasi.",
+                form_to: "Tujuan Pesan",
+                form_opt_personal: "Pribadi / Kolaborasi (haritselarif@gmail.com)",
+                form_opt_support: "Support Aplikasi (viberakit@gmail.com)",
+                form_name: "Nama Anda",
+                form_name_ph: "Masukkan nama Anda",
+                form_msg: "Pesan",
+                form_msg_ph: "Tulis pesan, masukan, atau detail kolaborasi...",
+                form_btn: "Kirim via Email",
+                footer_copy: "&copy; 2027 Harits Elarif &bull; Vibe Rakit Studio. Dibuat dengan GitHub Pages."
+            },
+            en: {
+                nav_home: "Home",
+                nav_about: "About",
+                nav_skills: "Skills",
+                nav_projects: "Projects",
+                nav_contact: "Contact",
+                hero_hi: "Hi, I'm",
+                hero_intro: "Designing and building fast, clean, and practical mobile apps for everyday needs with Vibe Rakit Studio.",
+                hero_btn_projects: "View My Projects",
+                hero_btn_contact: "Contact Me",
+                about_title: "About Me",
+                about_sub: "Combining mobile programming logic with a keen eye for visual design.",
+                about_p1: "I am a <strong>Mobile App Developer</strong> at <strong>Vibe Rakit Studio</strong> focused on creating functional, lightweight, and user-friendly Android applications.",
+                about_p2: "Starting from a passion for graphic and vector design, I always make sure every app I build not only performs reliably under the hood, but also offers a clean and pleasant visual experience.",
+                stat_studio: "Studio",
+                stat_focus: "Main Focus",
+                stat_focus_val: "Android Apps (Flutter &amp; Dart)",
+                stat_first: "First Release",
+                stat_first_val: "InFolio: Expense Tracker",
+                skills_title: "Skills",
+                skills_sub: "Technologies and tools I use to craft digital products.",
+                skill_1: "Building modern, responsive, and well-structured Android apps with Flutter &amp; Dart.",
+                skill_2: "Crafting minimalist interfaces, app icons, and crisp vector illustration assets.",
+                skill_3: "Source code management with Git/GitHub and static site deployment via GitHub Pages.",
+                proj_title: "Projects &amp; Apps",
+                proj_sub: "Applications that have been released or are currently in development.",
+                proj1_title: "InFolio: Expense Tracker",
+                proj1_badge: "First Release",
+                proj1_desc: "A personal finance mobile app designed to help you track income, expenses, and daily cash flow quickly and effortlessly.",
+                tag_finance: "Finance",
+                proj1_btn: "Visit InFolio Page &rarr;",
+                proj2_title: "Upcoming Project",
+                proj2_badge: "Coming Soon",
+                proj2_desc: "A new utility and productivity app from Vibe Rakit Studio currently in design and development. Stay tuned for updates!",
+                proj2_btn: "Have a Collaboration Idea?",
+                contact_title: "Contact Me",
+                contact_sub: "Open for project discussions, collaborations, and app user support.",
+                c1_title: "📩 Personal &amp; Collaboration Email",
+                c1_desc: "For partnerships, freelance inquiries, or reaching out to me directly.",
+                c2_title: "🛠️ App Support (Vibe Rakit Studio)",
+                c2_desc: "For bug reports, feature requests, privacy inquiries, or InFolio support.",
+                c3_title: "🌐 Official InFolio Page",
+                c3_desc: "View full details, documentation, and the app's privacy policy.",
+                form_to: "Recipient",
+                form_opt_personal: "Personal / Collaboration (haritselarif@gmail.com)",
+                form_opt_support: "App Support (viberakit@gmail.com)",
+                form_name: "Your Name",
+                form_name_ph: "Enter your name",
+                form_msg: "Message",
+                form_msg_ph: "Write your message, feedback, or collaboration details...",
+                form_btn: "Send via Email",
+                footer_copy: "&copy; 2027 Harits Elarif &bull; Vibe Rakit Studio. Built with GitHub Pages."
+            }
+        };
+
+        let currentLang = 'id';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+
+            document.getElementById('btn-id').classList.toggle('active', lang === 'id');
+            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (translations[lang][key]) {
+                    el.placeholder = translations[lang][key];
+                }
+            });
+        }
+
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        function closeMenu() {
+            document.getElementById('navLinks').classList.remove('active');
+        }
+
+        function kirimEmail(event) {
+            event.preventDefault();
+            const tujuan = document.getElementById('tujuan').value;
+            const nama = document.getElementById('nama').value.trim();
+            const pesan = document.getElementById('pesan').value.trim();
+
+            const subjectText = currentLang === 'id'
+                ? `Pesan dari Portfolio - ${nama}`
+                : `Message from Portfolio - ${nama}`;
+            const bodyText = currentLang === 'id'
+                ? `Halo,\n\nSaya ${nama}.\n\n${pesan}`
+                : `Hello,\n\nI'm ${nama}.\n\n${pesan}`;
+
+            window.location.href = `mailto:${tujuan}?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`;
+        }
+    </script>
+</body>
+</html>
