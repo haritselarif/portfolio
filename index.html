@@ -83,7 +83,7 @@
         .nav-links {
             list-style: none;
             display: flex;
-            gap: 22px;
+            gap: 20px;
             margin: 0;
             padding: 0;
         }
@@ -430,6 +430,191 @@
             border-radius: 6px;
         }
 
+        /* ========== INSTAGRAM CAROUSEL ========== */
+        .ig-header-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+        }
+
+        .ig-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .ig-avatar {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-color);
+        }
+
+        .ig-handle {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1rem;
+            line-height: 1.2;
+        }
+
+        .ig-sub {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .ig-carousel-wrapper {
+            position: relative;
+        }
+
+        .ig-track {
+            display: flex;
+            gap: 18px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            padding: 6px 2px 14px;
+            scrollbar-width: none;
+        }
+
+        .ig-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .ig-slide {
+            flex: 0 0 calc(33.333% - 12px);
+            min-width: 260px;
+            scroll-snap-align: start;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.04);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .ig-slide:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-color);
+        }
+
+        .ig-img-wrap {
+            aspect-ratio: 1 / 1;
+            background: #e2e8f0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .ig-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .ig-body {
+            padding: 14px 16px 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+            gap: 12px;
+        }
+
+        .ig-caption {
+            font-size: 0.9rem;
+            color: var(--text-color);
+            margin: 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .ig-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .ig-link {
+            color: var(--accent-hover);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .ig-link:hover {
+            text-decoration: underline;
+        }
+
+        .ig-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 8px;
+        }
+
+        .carousel-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .carousel-btn:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            background: var(--accent-soft);
+        }
+
+        .ig-dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .ig-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #cbd5e1;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .ig-dot.active {
+            width: 24px;
+            border-radius: 10px;
+            background: var(--accent-color);
+        }
+
+        .ig-more-wrap {
+            text-align: center;
+            margin-top: 24px;
+        }
+
         /* ========== KONTAK ========== */
         .contact-layout {
             display: grid;
@@ -547,6 +732,7 @@
         @media (max-width: 768px) {
             .hero h1 { font-size: 2.1rem; }
             .about-grid, .contact-layout { grid-template-columns: 1fr; }
+            .ig-slide { flex: 0 0 85%; min-width: 0; }
 
             .menu-toggle { display: block; }
             .nav-links {
@@ -578,6 +764,7 @@
                     <li><a href="#tentang" onclick="closeMenu()" data-i18n="nav_about">Tentang</a></li>
                     <li><a href="#keahlian" onclick="closeMenu()" data-i18n="nav_skills">Keahlian</a></li>
                     <li><a href="#proyek" onclick="closeMenu()" data-i18n="nav_projects">Proyek</a></li>
+                    <li><a href="#instagram" onclick="closeMenu()">Instagram</a></li>
                     <li><a href="#kontak" onclick="closeMenu()" data-i18n="nav_contact">Kontak</a></li>
                 </ul>
 
@@ -726,6 +913,42 @@
             </div>
         </section>
 
+        <!-- INSTAGRAM CAROUSEL -->
+        <section id="instagram">
+            <div class="section-heading">
+                <h2 data-i18n="ig_title">Feed Instagram</h2>
+                <p data-i18n="ig_sub">Geser untuk melihat postingan terbaru tanpa perlu keluar dari halaman ini.</p>
+            </div>
+
+            <div class="ig-header-bar">
+                <div class="ig-profile">
+                    <img src="foto-harits.jpg" alt="@haritselarif" class="ig-avatar" onerror="this.src='https://placehold.co/100x100/1e293b/ffffff?text=IG';">
+                    <div>
+                        <div class="ig-handle">@haritselarif</div>
+                        <div class="ig-sub" data-i18n="ig_profile_sub">Dokumentasi karya, desain &amp; pengembangan aplikasi</div>
+                    </div>
+                </div>
+                <a href="https://www.instagram.com/haritselarif/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="ig_follow_btn">
+                    Ikuti @haritselarif
+                </a>
+            </div>
+
+            <div class="ig-carousel-wrapper">
+                <div class="ig-track" id="igTrack"></div>
+                <div class="ig-controls">
+                    <button type="button" class="carousel-btn" onclick="scrollIG(-1)" aria-label="Sebelumnya">&lsaquo;</button>
+                    <div class="ig-dots" id="igDots"></div>
+                    <button type="button" class="carousel-btn" onclick="scrollIG(1)" aria-label="Berikutnya">&rsaquo;</button>
+                </div>
+            </div>
+
+            <div class="ig-more-wrap">
+                <a href="https://www.instagram.com/haritselarif/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="color: var(--primary-color); border-color: var(--border-color);" data-i18n="ig_more_btn">
+                    Lihat Lebih Lengkap di Instagram &rarr;
+                </a>
+            </div>
+        </section>
+
         <!-- KONTAK -->
         <section id="kontak">
             <div class="section-heading">
@@ -789,7 +1012,9 @@
                 <a href="#tentang" data-i18n="nav_about">Tentang</a>
                 <a href="#keahlian" data-i18n="nav_skills">Keahlian</a>
                 <a href="#proyek" data-i18n="nav_projects">Proyek</a>
+                <a href="#instagram">Instagram</a>
                 <a href="#kontak" data-i18n="nav_contact">Kontak</a>
+                <a href="https://www.instagram.com/haritselarif/" target="_blank" rel="noopener noreferrer">@haritselarif</a>
                 <a href="https://vibe-rakit-studio.github.io/infolio/" target="_blank" rel="noopener noreferrer">InFolio</a>
             </div>
             <small data-i18n="footer_copy">&copy; 2027 Harits Elarif &bull; Vibe Rakit Studio. Dibuat dengan GitHub Pages.</small>
@@ -797,6 +1022,48 @@
     </footer>
 
     <script>
+        /* ========== EDIT POSTINGAN INSTAGRAM DI SINI ==========
+           Ganti "image" dengan nama file gambar di repo GitHub (contoh: "ig-1.jpg")
+           atau URL gambar langsung. Ganti "url" dengan link postingan IG asli. */
+        const igPosts = [
+            {
+                image: "https://placehold.co/600x600/0f172a/10b981?text=InFolio+App",
+                caption: {
+                    id: "Merilis InFolio: aplikasi pencatatan keuangan harian dari Vibe Rakit Studio.",
+                    en: "Launching InFolio: a daily expense tracker app by Vibe Rakit Studio."
+                },
+                date: "2027",
+                url: "https://www.instagram.com/haritselarif/"
+            },
+            {
+                image: "https://placehold.co/600x600/1e293b/34d399?text=UI+%26+Vector",
+                caption: {
+                    id: "Eksplorasi desain antarmuka minimalis dan aset vektor untuk aplikasi mobile.",
+                    en: "Exploring minimalist UI design and vector assets for mobile apps."
+                },
+                date: "2027",
+                url: "https://www.instagram.com/haritselarif/"
+            },
+            {
+                image: "https://placehold.co/600x600/0f172a/cbd5e1?text=Flutter+Dev",
+                caption: {
+                    id: "Di balik layar pengembangan aplikasi Android dengan Flutter & Dart.",
+                    en: "Behind the scenes building Android apps with Flutter & Dart."
+                },
+                date: "2027",
+                url: "https://www.instagram.com/haritselarif/"
+            },
+            {
+                image: "https://placehold.co/600x600/064e3b/ffffff?text=Next+Project",
+                caption: {
+                    id: "Sedang merakit ide aplikasi berikutnya di Vibe Rakit Studio. Nantikan!",
+                    en: "Crafting the next app idea at Vibe Rakit Studio. Stay tuned!"
+                },
+                date: "2027",
+                url: "https://www.instagram.com/haritselarif/"
+            }
+        ];
+
         const translations = {
             id: {
                 nav_home: "Beranda",
@@ -833,6 +1100,12 @@
                 proj2_badge: "Segera Hadir",
                 proj2_desc: "Aplikasi utilitas dan produktivitas baru dari Vibe Rakit Studio yang sedang dirancang dan dikembangkan. Nantikan pembaruan selanjutnya!",
                 proj2_btn: "Punya Ide Kolaborasi?",
+                ig_title: "Feed Instagram",
+                ig_sub: "Geser untuk melihat postingan terbaru tanpa perlu keluar dari halaman ini.",
+                ig_profile_sub: "Dokumentasi karya, desain &amp; pengembangan aplikasi",
+                ig_follow_btn: "Ikuti @haritselarif",
+                ig_view_post: "Buka di IG &rarr;",
+                ig_more_btn: "Lihat Lebih Lengkap di Instagram &rarr;",
                 contact_title: "Hubungi Saya",
                 contact_sub: "Terbuka untuk diskusi proyek, kolaborasi, maupun dukungan pengguna aplikasi.",
                 c1_title: "📩 Email Pribadi &amp; Kolaborasi",
@@ -886,6 +1159,12 @@
                 proj2_badge: "Coming Soon",
                 proj2_desc: "A new utility and productivity app from Vibe Rakit Studio currently in design and development. Stay tuned for updates!",
                 proj2_btn: "Have a Collaboration Idea?",
+                ig_title: "Instagram Feed",
+                ig_sub: "Swipe to preview recent posts without leaving this page.",
+                ig_profile_sub: "App development, UI design &amp; creative notes",
+                ig_follow_btn: "Follow @haritselarif",
+                ig_view_post: "Open on IG &rarr;",
+                ig_more_btn: "See More on Instagram &rarr;",
                 contact_title: "Contact Me",
                 contact_sub: "Open for project discussions, collaborations, and app user support.",
                 c1_title: "📩 Personal &amp; Collaboration Email",
@@ -908,6 +1187,52 @@
 
         let currentLang = 'id';
 
+        function renderIG() {
+            const track = document.getElementById('igTrack');
+            const dots = document.getElementById('igDots');
+
+            track.innerHTML = igPosts.map((post) => `
+                <article class="ig-slide">
+                    <div class="ig-img-wrap">
+                        <img src="${post.image}" alt="@haritselarif" loading="lazy">
+                    </div>
+                    <div class="ig-body">
+                        <p class="ig-caption">${post.caption[currentLang]}</p>
+                        <div class="ig-meta">
+                            <span>${post.date}</span>
+                            <a href="${post.url}" target="_blank" rel="noopener noreferrer" class="ig-link">${translations[currentLang].ig_view_post}</a>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+
+            dots.innerHTML = igPosts.map((_, i) =>
+                `<button type="button" class="ig-dot ${i === 0 ? 'active' : ''}" onclick="goToSlide(${i})" aria-label="Slide ${i + 1}"></button>`
+            ).join('');
+        }
+
+        function getSlideStep() {
+            const slide = document.querySelector('.ig-slide');
+            return slide ? slide.offsetWidth + 18 : 300;
+        }
+
+        function scrollIG(dir) {
+            const track = document.getElementById('igTrack');
+            track.scrollBy({ left: dir * getSlideStep(), behavior: 'smooth' });
+        }
+
+        function goToSlide(index) {
+            const track = document.getElementById('igTrack');
+            track.scrollTo({ left: index * getSlideStep(), behavior: 'smooth' });
+        }
+
+        document.getElementById('igTrack').addEventListener('scroll', function () {
+            const idx = Math.round(this.scrollLeft / getSlideStep());
+            document.querySelectorAll('.ig-dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === idx);
+            });
+        });
+
         function setLanguage(lang) {
             currentLang = lang;
             document.documentElement.lang = lang;
@@ -928,6 +1253,8 @@
                     el.placeholder = translations[lang][key];
                 }
             });
+
+            renderIG();
         }
 
         function toggleMenu() {
@@ -953,6 +1280,8 @@
 
             window.location.href = `mailto:${tujuan}?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`;
         }
+
+        renderIG();
     </script>
 </body>
 </html>
